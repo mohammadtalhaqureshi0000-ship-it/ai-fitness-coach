@@ -146,50 +146,14 @@ export default function Dashboard() {
             Body Analysis
           </Link>
 
-          <Link to="/goals">
-            <span>◎</span>
-            My Goals
-          </Link>
+        
 
-          <Link to="/diet-plan">
-            <span>🥗</span>
-            Diet Plan
-          </Link>
 
-          <Link to="/workout-plan">
-            <span>💪</span>
-            Workout Plan
-          </Link>
-
-          <Link to="/habits">
-            <span>✓</span>
-            Daily Habits
-          </Link>
-
-          <button
-            type="button"
-            className="nav-button"
-            onClick={openAI}
-          >
-            <span>✦</span>
-            AI Coach
-          </button>
-
-          <Link to="/progress">
-            <span>↗</span>
-            Progress
-          </Link>
-
+    
         </nav>
 
         <div className="user-sidebar-bottom">
 
-          <Link
-            to="/profile"
-            className="sidebar-bottom-link"
-          >
-            ⚙ Profile
-          </Link>
 
           <button
             className="user-logout-button"
@@ -509,7 +473,7 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              <Link to="/diet-plan">
+              <Link>
                 View Plan
               </Link>
 
@@ -591,7 +555,7 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              <Link to="/workout-plan">
+              <Link >
                 View Plan
               </Link>
 
@@ -643,9 +607,7 @@ export default function Dashboard() {
             <button
               type="button"
               className="workout-start-button"
-              onClick={() =>
-                navigate("/workout-plan")
-              }
+              
             >
               Start Workout
             </button>
