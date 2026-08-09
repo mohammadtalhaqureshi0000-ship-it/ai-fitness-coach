@@ -1,0 +1,4864 @@
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+
+/* =========================================
+   AUTH PAGE
+========================================= */
+
+.signin-page,
+.signup-page {
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 20px;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      #dbeafe 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      #e0e7ff 0%,
+      transparent 35%
+    ),
+    #f8fafc;
+}
+
+
+/* =========================================
+   AUTH CARD
+========================================= */
+
+.signin-container,
+.signup-container {
+  width: 100%;
+  max-width: 430px;
+
+  padding: 38px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 20px 45px rgba(15, 23, 42, 0.08);
+
+  animation: authCardAppear 0.35s ease;
+}
+
+@keyframes authCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   AUTH HEADER
+========================================= */
+
+.signin-container h1,
+.signup-container h1 {
+  margin: 0;
+
+  text-align: center;
+
+  font-size: 30px;
+
+  font-weight: 700;
+
+  letter-spacing: -0.5px;
+
+  color: #0f172a;
+}
+
+.auth-subtitle {
+  margin: 8px 0 28px;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #334155;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.form-input,
+.form-group input {
+  width: 100%;
+
+  height: 48px;
+
+  padding: 0 14px;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  font-size: 15px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-input::placeholder,
+.form-group input::placeholder {
+  color: #94a3b8;
+}
+
+.form-input:hover,
+.form-group input:hover {
+  border-color: #94a3b8;
+}
+
+.form-input:focus,
+.form-group input:focus {
+  border-color: #2563eb;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* =========================================
+   PASSWORD INPUT
+========================================= */
+
+.password-group {
+  position: relative;
+}
+
+.password-group .form-input {
+  padding-right: 45px;
+}
+
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.btn-primary {
+  width: 100%;
+
+  height: 48px;
+
+  margin-top: 5px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+
+  box-shadow:
+    0 6px 15px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+
+/* =========================================
+   SECONDARY BUTTON
+========================================= */
+
+.btn-secondary {
+  width: 100%;
+
+  height: 48px;
+
+  margin-top: 10px;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #334155;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #f8fafc;
+
+  border-color: #94a3b8;
+
+  color: #0f172a;
+}
+
+
+/* =========================================
+   AUTH DIVIDER
+========================================= */
+
+.auth-divider {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 25px 0;
+
+  color: #94a3b8;
+
+  font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+
+  flex: 1;
+
+  height: 1px;
+
+  background: #e2e8f0;
+}
+
+
+/* =========================================
+   AUTH FOOTER
+========================================= */
+
+.auth-footer {
+  margin-top: 22px;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+.auth-footer a {
+  color: #2563eb;
+
+  text-decoration: none;
+
+  font-weight: 600;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.error-message {
+  margin-bottom: 18px;
+
+  padding: 12px 14px;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 8px;
+
+  background: #fef2f2;
+
+  color: #b91c1c;
+
+  font-size: 14px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.success-message {
+  margin-bottom: 18px;
+
+  padding: 12px 14px;
+
+  border: 1px solid #bbf7d0;
+
+  border-radius: 8px;
+
+  background: #f0fdf4;
+
+  color: #15803d;
+
+  font-size: 14px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================
+   CHECKBOX
+========================================= */
+
+.auth-checkbox {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin: 15px 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+.auth-checkbox input {
+  width: 16px;
+
+  height: 16px;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   FORGOT PASSWORD
+========================================= */
+
+.forgot-password {
+  display: block;
+
+  margin-top: 8px;
+
+  text-align: right;
+
+  color: #2563eb;
+
+  text-decoration: none;
+
+  font-size: 13px;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   ADMIN LAYOUT
+========================================= */
+
+.admin-layout {
+  display: flex;
+
+  min-height: 100vh;
+
+  background: #f8fafc;
+}
+
+.admin-sidebar {
+  width: 250px;
+
+  min-height: 100vh;
+
+  position: fixed;
+
+  left: 0;
+  top: 0;
+  bottom: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  background: #0f172a;
+
+  color: white;
+
+  z-index: 1000;
+}
+
+.admin-sidebar-header {
+  padding: 25px 20px;
+
+  border-bottom: 1px solid #1e293b;
+}
+
+.admin-sidebar-header h2 {
+  margin: 0;
+
+  font-size: 21px;
+}
+
+.admin-nav {
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 18px 10px;
+
+  gap: 4px;
+}
+
+.admin-nav a {
+  padding: 11px 14px;
+
+  border-radius: 7px;
+
+  color: #cbd5e1;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.admin-nav a:hover {
+  background: #1e293b;
+
+  color: white;
+}
+
+.admin-nav a.active {
+  background: #2563eb;
+
+  color: white;
+}
+
+.admin-sidebar-bottom {
+  margin-top: auto;
+
+  padding: 20px;
+
+  border-top: 1px solid #1e293b;
+}
+
+.admin-email {
+  margin: 0 0 14px;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+
+  word-break: break-all;
+}
+
+.logout-button {
+  width: 100%;
+
+  height: 42px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  background: #dc2626;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-weight: 600;
+}
+
+.logout-button:hover {
+  background: #b91c1c;
+}
+
+
+/* =========================================
+   ADMIN MAIN
+========================================= */
+
+.admin-main {
+  width: calc(100% - 250px);
+
+  margin-left: 250px;
+
+  min-height: 100vh;
+
+  padding: 30px;
+}
+
+.admin-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 30px;
+}
+
+.admin-header h1 {
+  margin: 0 0 5px;
+
+  font-size: 30px;
+}
+
+.admin-header p {
+  margin: 0;
+
+  color: #64748b;
+}
+
+.add-user-button {
+  height: 44px;
+
+  padding: 0 18px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: #2563eb;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-weight: 600;
+}
+
+.add-user-button:hover {
+  background: #1d4ed8;
+}
+
+
+/* =========================================
+   ADMIN CARDS
+========================================= */
+
+.admin-card,
+.add-user-card,
+.stat-card {
+  background: white;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.admin-card {
+  padding: 25px;
+}
+
+.add-user-card {
+  padding: 25px;
+
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  padding: 22px;
+}
+
+.stat-card h3 {
+  margin: 0 0 10px;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+.stat-card p {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 28px;
+
+  font-weight: 700;
+}
+
+.admin-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 18px;
+
+  margin-bottom: 25px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .signin-page,
+  .signup-page {
+    padding: 20px 15px;
+
+    align-items: flex-start;
+  }
+
+  .signin-container,
+  .signup-container {
+    margin-top: 30px;
+
+    padding: 28px 22px;
+
+    border-radius: 14px;
+  }
+
+  .signin-container h1,
+  .signup-container h1 {
+    font-size: 26px;
+  }
+
+  .admin-sidebar {
+    width: 210px;
+  }
+
+  .admin-main {
+    width: calc(100% - 210px);
+
+    margin-left: 210px;
+
+    padding: 20px;
+  }
+
+  .admin-stats {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+
+    min-height: auto;
+
+    position: relative;
+  }
+
+  .admin-main {
+    width: 100%;
+
+    margin-left: 0;
+
+    padding: 15px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+  .add-user-button {
+    width: 100%;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+}
+* { box-sizing: border-box; } html, body, #root { margin: 0; padding: 0; min-height: 100%; } body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f8fafc; color: #0f172a; } button, input, select, textarea { font: inherit; } /* ========================================= AUTH PAGE ========================================= */ .signin-page, .signup-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 30px 20px; background: radial-gradient( circle at 10% 10%, #dbeafe 0%, transparent 30% ), radial-gradient( circle at 90% 90%, #e0e7ff 0%, transparent 30% ), #f8fafc; } /* ========================================= AUTH CARD ========================================= */ .signin-container, .signup-container { width: 100%; max-width: 430px; padding: 40px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08); } /* ========================================= AUTH TITLE ========================================= */ .signin-container h1, .signup-container h1 { margin: 0; text-align: center; color: #0f172a; font-size: 30px; font-weight: 700; letter-spacing: -0.5px; } /* ========================================= AUTH SUBTITLE ========================================= */ .auth-subtitle { margin: 10px 0 28px; text-align: center; color: #64748b; font-size: 14px; line-height: 1.5; } /* ========================================= FORM ========================================= */ .form-group { margin-bottom: 18px; } .form-group label { display: block; margin-bottom: 7px; color: #334155; font-size: 14px; font-weight: 600; } /* ========================================= INPUT ========================================= */ .form-input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background: #ffffff; color: #0f172a; font-size: 15px; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .form-input::placeholder { color: #94a3b8; } .form-input:hover { border-color: #94a3b8; } .form-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); } /* ========================================= FORGOT PASSWORD ========================================= */ .forgot-password { display: block; margin-top: -5px; margin-bottom: 18px; text-align: right; color: #2563eb; text-decoration: none; font-size: 13px; font-weight: 500; } .forgot-password:hover { text-decoration: underline; } /* ========================================= PRIMARY BUTTON ========================================= */ .btn-primary { width: 100%; height: 48px; border: none; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; font-size: 15px; font-weight: 600; transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease; } .btn-primary:hover { background: #1d4ed8; box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2); } .btn-primary:active { transform: translateY(1px); } .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; } /* ========================================= SECONDARY BUTTON ========================================= */ .btn-secondary { width: 100%; height: 48px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; color: #334155; cursor: pointer; font-size: 15px; font-weight: 600; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; } .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; color: #0f172a; } /* ========================================= DIVIDER ========================================= */ .auth-divider { display: flex; align-items: center; gap: 12px; margin: 25px 0; color: #94a3b8; font-size: 13px; } .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; } /* ========================================= FOOTER ========================================= */ .auth-footer { margin: 20px 0 0; text-align: center; color: #64748b; font-size: 14px; } .auth-footer a { color: #2563eb; text-decoration: none; font-weight: 600; } .auth-footer a:hover { text-decoration: underline; } /* ========================================= ERROR ========================================= */ .error-message { margin-bottom: 18px; padding: 12px 14px; border: 1px solid #fecaca; border-radius: 8px; background: #fef2f2; color: #b91c1c; font-size: 14px; line-height: 1.4; } /* ========================================= SUCCESS ========================================= */ .success-message { margin-bottom: 18px; padding: 12px 14px; border: 1px solid #bbf7d0; border-radius: 8px; background: #f0fdf4; color: #15803d; font-size: 14px; line-height: 1.4; } /* ========================================= MOBILE ========================================= */ @media (max-width: 600px) { .signin-page, .signup-page { padding: 20px 15px; align-items: flex-start; } .signin-container, .signup-container { margin-top: 30px; padding: 30px 22px; border-radius: 14px; } .signin-container h1, .signup-container h1 { font-size: 26px; } }
+
+
+.fitness-setup-page {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      #dcfce7 0,
+      transparent 35%
+    ),
+    #f5f7f6;
+}
+
+.fitness-setup-card {
+  width: 100%;
+  max-width: 900px;
+
+  padding: 42px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 25px 70px rgba(15, 23, 42, 0.1);
+}
+
+.fitness-setup-header {
+  max-width: 650px;
+
+  margin-bottom: 30px;
+}
+
+.fitness-setup-header .fitness-logo {
+  margin-bottom: 20px;
+}
+
+.fitness-setup-header h1 {
+  margin: 5px 0 10px;
+
+  font-size: 34px;
+
+  letter-spacing: -1px;
+}
+
+.fitness-setup-header p:last-child {
+  margin: 0;
+
+  color: #64748b;
+
+  line-height: 1.7;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   SETUP FORM
+   ========================================================= */
+
+.fitness-setup-form {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+
+  color: #334155;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+
+  min-height: 48px;
+
+  padding: 0 14px;
+
+  border: 1px solid #dbe1df;
+
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  color: #17201b;
+
+  outline: none;
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #16a34a;
+
+  box-shadow:
+    0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+
+/* =========================================================
+   CALCULATION PREVIEW
+   ========================================================= */
+
+.calculation-preview {
+  grid-column: 1 / -1;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap: 10px;
+
+  padding: 16px;
+
+  border: 1px solid #bbf7d0;
+
+  border-radius: 15px;
+
+  background: #f0fdf4;
+}
+
+.calculation-preview > div {
+  min-width: 0;
+
+  padding: 14px 10px;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border-radius: 10px;
+
+  border: 1px solid #dcfce7;
+}
+
+.calculation-preview span {
+  display: block;
+
+  color: #64748b;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+.calculation-preview strong {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #15803d;
+
+  font-size: 21px;
+}
+
+.calculation-preview small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   SUBMIT
+   ========================================================= */
+
+.fitness-submit {
+  grid-column: 1 / -1;
+
+  width: 100%;
+
+  min-height: 50px;
+
+  margin-top: 3px;
+
+  border: 0;
+
+  border-radius: 11px;
+
+  background: #16a34a;
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.fitness-submit:hover {
+  background: #15803d;
+
+  transform: translateY(-1px);
+}
+
+.fitness-submit:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* =========================================================
+   METRICS
+   ========================================================= */
+
+.metrics-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 10px;
+}
+
+.metrics-grid > div {
+  padding: 15px;
+
+  border-radius: 11px;
+
+  background: #f8faf9;
+
+  border: 1px solid #edf0ee;
+}
+
+.metrics-grid span {
+  display: block;
+
+  color: #64748b;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+}
+
+.metrics-grid strong {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size: 21px;
+}
+
+.metrics-grid small {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+  .fitness-setup-card {
+    padding: 28px 20px;
+  }
+
+  .fitness-setup-header h1 {
+    font-size: 27px;
+  }
+
+  .fitness-setup-form {
+    grid-template-columns: 1fr;
+  }
+
+  .calculation-preview {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .calculation-preview > div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .fitness-setup-page {
+    padding: 15px;
+  }
+
+  .fitness-setup-card {
+    padding: 22px 16px;
+
+    border-radius: 18px;
+  }
+
+  .fitness-setup-header h1 {
+    font-size: 24px;
+  }
+
+  .calculation-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .calculation-preview > div:last-child {
+    grid-column: auto;
+  }
+}
+
+```css
+/* =========================================================
+   FITNESS PROFILE CREATION PAGE
+   ========================================================= */
+
+.fitness-setup-page {
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(34, 197, 94, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(16, 185, 129, 0.08),
+      transparent 30%
+    ),
+    #f6f8f7;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MAIN CARD
+   ========================================================= */
+
+.fitness-setup-card {
+  width: 100%;
+  max-width: 920px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 26px;
+
+  padding: 42px;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.fitness-setup-header {
+  text-align: center;
+
+  max-width: 680px;
+
+  margin: 0 auto 34px;
+}
+
+.fitness-logo {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 16px;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #22c55e,
+    #16a34a
+  );
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  box-shadow:
+    0 8px 20px rgba(22, 163, 74, 0.25);
+}
+
+.dashboard-eyebrow {
+  margin: 0 0 8px;
+
+  color: #16a34a;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+}
+
+.fitness-setup-header h1 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 34px;
+  line-height: 1.2;
+
+  font-weight: 800;
+
+  letter-spacing: -1px;
+}
+
+.fitness-setup-header p:last-child {
+  margin: 12px auto 0;
+
+  max-width: 600px;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.fitness-setup-form {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.fitness-setup-form .form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.fitness-setup-form .form-group label {
+  margin-bottom: 8px;
+
+  color: #1f2937;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   INPUTS + SELECT
+   ========================================================= */
+
+.fitness-setup-form input,
+.fitness-setup-form select {
+  width: 100%;
+
+  height: 50px;
+
+  padding: 0 15px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d9e0dc;
+
+  border-radius: 12px;
+
+  outline: none;
+
+  background: #ffffff;
+
+  color: #111827;
+
+  font-size: 14px;
+
+  font-family: inherit;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.fitness-setup-form input::placeholder {
+  color: #9ca3af;
+}
+
+.fitness-setup-form input:hover,
+.fitness-setup-form select:hover {
+  border-color: #b8c3bc;
+}
+
+.fitness-setup-form input:focus,
+.fitness-setup-form select:focus {
+  border-color: #22c55e;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 4px rgba(34, 197, 94, 0.1);
+}
+
+
+/* =========================================================
+   SELECT ARROW
+   ========================================================= */
+
+.fitness-setup-form select {
+  cursor: pointer;
+
+  appearance: none;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #64748b 50%),
+    linear-gradient(135deg, #64748b 50%, transparent 50%);
+
+  background-position:
+    calc(100% - 18px) 21px,
+    calc(100% - 13px) 21px;
+
+  background-size:
+    5px 5px,
+    5px 5px;
+
+  background-repeat: no-repeat;
+
+  padding-right: 40px;
+}
+
+
+/* =========================================================
+   NUMBER INPUT
+   ========================================================= */
+
+.fitness-setup-form input[type="number"] {
+  appearance: textfield;
+}
+
+.fitness-setup-form input[type="number"]::-webkit-inner-spin-button,
+.fitness-setup-form input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.5;
+}
+
+
+/* =========================================================
+   CALCULATION PREVIEW
+   ========================================================= */
+
+.calculation-preview {
+  grid-column: 1 / -1;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap: 12px;
+
+  padding: 16px;
+
+  border: 1px solid #bbf7d0;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f0fdf4,
+      #f8fffa
+    );
+}
+
+.calculation-preview > div {
+  min-height: 95px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 8px;
+
+  border: 1px solid #dcfce7;
+
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+.calculation-preview span {
+  margin-bottom: 5px;
+
+  color: #64748b;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.6px;
+}
+
+.calculation-preview strong {
+  color: #15803d;
+
+  font-size: 22px;
+
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+.calculation-preview small {
+  margin-top: 4px;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   SUCCESS / ERROR
+   ========================================================= */
+
+.error-message,
+.success-message {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  margin-bottom: 20px;
+
+  padding: 13px 15px;
+
+  border-radius: 11px;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+.error-message {
+  border: 1px solid #fecaca;
+
+  background: #fef2f2;
+
+  color: #b91c1c;
+}
+
+.success-message {
+  border: 1px solid #bbf7d0;
+
+  background: #f0fdf4;
+
+  color: #15803d;
+}
+
+
+/* =========================================================
+   CREATE PLAN BUTTON
+   ========================================================= */
+
+.fitness-submit {
+  grid-column: 1 / -1;
+
+  width: 100%;
+
+  height: 54px;
+
+  margin-top: 4px;
+
+  border: 0;
+
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #22c55e,
+      #16a34a
+    );
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+  font-family: inherit;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(22, 163, 74, 0.2);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.fitness-submit:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 25px rgba(22, 163, 74, 0.25);
+}
+
+.fitness-submit:active {
+  transform: translateY(0);
+}
+
+.fitness-submit:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   DASHBOARD CARD STYLING
+   ========================================================= */
+
+.dashboard-card {
+  background: #ffffff;
+
+  border: 1px solid #e7ebe8;
+
+  border-radius: 18px;
+
+  padding: 24px;
+
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-card-header {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 20px;
+}
+
+.dashboard-card-header h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 17px;
+}
+
+.dashboard-card-header p {
+  margin: 5px 0 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+.dashboard-card-header a {
+  color: #16a34a;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+.dashboard-card-header a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   HABITS
+   ========================================================= */
+
+.habit-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.habit-item {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 13px;
+
+  border: 1px solid #edf0ee;
+
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.habit-item:hover {
+  background: #f8faf9;
+
+  border-color: #d9e8dc;
+}
+
+.habit-item.completed {
+  background: #f0fdf4;
+
+  border-color: #bbf7d0;
+}
+
+.habit-check {
+  width: 27px;
+  height: 27px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 2px solid #d1d5db;
+
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  font-size: 13px;
+}
+
+.habit-item.completed .habit-check {
+  border-color: #22c55e;
+
+  background: #22c55e;
+}
+
+.habit-item strong,
+.habit-item small {
+  display: block;
+}
+
+.habit-item strong {
+  color: #1f2937;
+
+  font-size: 13px;
+}
+
+.habit-item small {
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   AI FEATURE CARDS
+   ========================================================= */
+
+.ai-feature-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.ai-feature-card {
+  padding: 22px;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ai-feature-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #bbf7d0;
+
+  box-shadow:
+    0 15px 35px rgba(15, 23, 42, 0.08);
+}
+
+.ai-feature-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 16px;
+
+  border-radius: 12px;
+
+  background: #f0fdf4;
+
+  color: #16a34a;
+}
+
+.ai-feature-card h3 {
+  margin: 0 0 8px;
+
+  color: #111827;
+
+  font-size: 15px;
+}
+
+.ai-feature-card p {
+  min-height: 52px;
+
+  margin: 0 0 14px;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+.ai-feature-card span {
+  color: #16a34a;
+
+  font-size: 12px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+  .fitness-setup-card {
+    padding: 32px 25px;
+  }
+
+  .calculation-preview {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .calculation-preview > div:last-child {
+    grid-column: span 3;
+  }
+
+  .ai-feature-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .fitness-setup-page {
+    padding: 20px 12px;
+
+    align-items: flex-start;
+  }
+
+  .fitness-setup-card {
+    margin-top: 10px;
+
+    padding: 26px 18px;
+
+    border-radius: 20px;
+  }
+
+  .fitness-setup-header {
+    margin-bottom: 26px;
+  }
+
+  .fitness-setup-header h1 {
+    font-size: 26px;
+  }
+
+  .fitness-setup-form {
+    grid-template-columns: 1fr;
+
+    gap: 17px;
+  }
+
+  .calculation-preview {
+    grid-column: 1;
+
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    padding: 10px;
+  }
+
+  .calculation-preview > div:last-child {
+    grid-column: span 2;
+  }
+
+  .fitness-submit {
+    grid-column: 1;
+
+    height: 52px;
+  }
+
+  .ai-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 400px) {
+
+  .fitness-setup-header h1 {
+    font-size: 23px;
+  }
+
+  .fitness-setup-header p:last-child {
+    font-size: 13px;
+  }
+
+  .calculation-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .calculation-preview > div:last-child {
+    grid-column: auto;
+  }
+
+  .calculation-preview > div {
+    min-height: 80px;
+  }
+}
+
+```css
+/* =========================================================
+   FITAI DASHBOARD
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: #f6f8f7;
+  color: #17201a;
+}
+
+
+/* =========================================================
+   DASHBOARD LAYOUT
+   ========================================================= */
+
+.dashboard-layout {
+  min-height: 100vh;
+  display: flex;
+  background: #f6f8f7;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.dashboard-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  width: 250px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+
+  border-right: 1px solid #e5e9e6;
+
+  z-index: 100;
+}
+
+
+/* Logo */
+
+.dashboard-logo {
+  height: 82px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 25px;
+
+  border-bottom: 1px solid #edf0ee;
+}
+
+.dashboard-logo h2 {
+  margin: 0;
+
+  font-size: 21px;
+  font-weight: 800;
+
+  color: #17201a;
+}
+
+.dashboard-logo span {
+  color: #16a34a;
+}
+
+
+/* User */
+
+.dashboard-user {
+  padding: 20px 22px;
+
+  border-bottom: 1px solid #edf0ee;
+}
+
+.dashboard-user-name {
+  margin: 0 0 4px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  color: #1f2937;
+}
+
+.dashboard-user-email {
+  margin: 0;
+
+  font-size: 11px;
+
+  color: #94a3b8;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* Navigation */
+
+.dashboard-nav {
+  flex: 1;
+
+  padding: 18px 13px;
+
+  overflow-y: auto;
+}
+
+.dashboard-nav a {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px 14px;
+
+  margin-bottom: 4px;
+
+  border-radius: 10px;
+
+  color: #64748b;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.dashboard-nav a:hover {
+  color: #15803d;
+
+  background: #f0fdf4;
+}
+
+.dashboard-nav a.active {
+  color: #15803d;
+
+  background: #dcfce7;
+
+  font-weight: 700;
+}
+
+
+/* Bottom */
+
+.dashboard-sidebar-bottom {
+  padding: 15px;
+
+  border-top: 1px solid #edf0ee;
+}
+
+.dashboard-profile-link {
+  display: block;
+
+  margin-bottom: 7px;
+
+  padding: 10px 12px;
+
+  border-radius: 9px;
+
+  color: #64748b;
+
+  text-decoration: none;
+
+  font-size: 13px;
+}
+
+.dashboard-profile-link:hover {
+  background: #f8faf9;
+
+  color: #15803d;
+}
+
+.dashboard-logout {
+  width: 100%;
+
+  padding: 10px 12px;
+
+  border: 0;
+
+  border-radius: 9px;
+
+  background: #fff1f2;
+
+  color: #dc2626;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.dashboard-logout:hover {
+  background: #fee2e2;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.dashboard-main {
+  width: calc(100% - 250px);
+
+  min-height: 100vh;
+
+  margin-left: 250px;
+
+  padding: 32px 38px;
+}
+
+
+/* =========================================================
+   TOP HEADER
+   ========================================================= */
+
+.dashboard-topbar {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 28px;
+}
+
+.dashboard-heading small {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #16a34a;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.4px;
+}
+
+.dashboard-heading h1 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 30px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.8px;
+}
+
+.dashboard-heading p {
+  margin: 8px 0 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+.ai-coach-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 11px 17px;
+
+  border: 0;
+
+  border-radius: 10px;
+
+  background: #16a34a;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  box-shadow:
+    0 5px 15px rgba(22, 163, 74, 0.2);
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.ai-coach-button:hover {
+  background: #15803d;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   MAIN METRICS
+   ========================================================= */
+
+.dashboard-metrics {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+
+  margin-bottom: 22px;
+}
+
+.metric-card {
+  position: relative;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e6ebe7;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 5px 20px rgba(15, 23, 42, 0.035);
+}
+
+.metric-card::after {
+  content: "";
+
+  position: absolute;
+
+  right: -25px;
+  top: -25px;
+
+  width: 80px;
+  height: 80px;
+
+  border-radius: 50%;
+
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.metric-icon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 14px;
+
+  border-radius: 11px;
+
+  background: #f0fdf4;
+
+  color: #16a34a;
+
+  font-size: 18px;
+}
+
+.metric-card h3 {
+  margin: 0 0 7px;
+
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 27px;
+
+  font-weight: 800;
+
+  letter-spacing: -0.5px;
+}
+
+.metric-value span {
+  margin-left: 4px;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.metric-subtitle {
+  margin: 6px 0 0;
+
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+.metric-positive {
+  color: #16a34a;
+}
+
+.metric-warning {
+  color: #ea580c;
+}
+
+
+/* =========================================================
+   CONTENT GRID
+   ========================================================= */
+
+.dashboard-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(300px, 1fr);
+
+  gap: 18px;
+
+  margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   DASHBOARD CARD
+   ========================================================= */
+
+.dashboard-card {
+  background: #ffffff;
+
+  border: 1px solid #e6ebe7;
+
+  border-radius: 17px;
+
+  padding: 21px;
+
+  box-shadow:
+    0 5px 20px rgba(15, 23, 42, 0.035);
+}
+
+.dashboard-card-header {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 18px;
+}
+
+.dashboard-card-header h2 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 16px;
+
+  font-weight: 800;
+}
+
+.dashboard-card-header p {
+  margin: 5px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+.dashboard-card-link {
+  color: #16a34a;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  text-decoration: none;
+
+  white-space: nowrap;
+}
+
+.dashboard-card-link:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   HABITS
+   ========================================================= */
+
+.habits-progress {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 14px;
+}
+
+.habits-progress strong {
+  color: #111827;
+
+  font-size: 13px;
+}
+
+.habits-progress span {
+  color: #16a34a;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 7px;
+
+  margin-bottom: 15px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: #edf1ee;
+}
+
+.progress-bar-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #22c55e,
+      #16a34a
+    );
+
+  transition: width 0.4s ease;
+}
+
+.habit-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 9px;
+}
+
+.habit-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 11px;
+
+  border: 1px solid #edf0ee;
+
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.habit-item:hover {
+  background: #f8faf9;
+
+  border-color: #d7e8da;
+}
+
+.habit-item.completed {
+  background: #f0fdf4;
+
+  border-color: #bbf7d0;
+}
+
+.habit-icon {
+  width: 31px;
+  height: 31px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: #f1f5f9;
+
+  font-size: 14px;
+}
+
+.habit-item.completed .habit-icon {
+  background: #dcfce7;
+}
+
+.habit-info {
+  min-width: 0;
+}
+
+.habit-info strong {
+  display: block;
+
+  color: #1f2937;
+
+  font-size: 11px;
+}
+
+.habit-info span {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   FITNESS METRICS
+   ========================================================= */
+
+.fitness-metrics-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.fitness-metric {
+  padding: 14px;
+
+  border: 1px solid #edf0ee;
+
+  border-radius: 12px;
+
+  background: #fbfcfb;
+}
+
+.fitness-metric span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+}
+
+.fitness-metric strong {
+  display: block;
+
+  color: #111827;
+
+  font-size: 20px;
+
+  font-weight: 800;
+}
+
+.fitness-metric small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   NUTRITION
+   ========================================================= */
+
+.nutrition-card {
+  position: relative;
+}
+
+.calorie-target {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 20px;
+}
+
+.calorie-circle {
+  width: 105px;
+  height: 105px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 7px solid #dcfce7;
+
+  border-top-color: #16a34a;
+
+  border-radius: 50%;
+}
+
+.calorie-circle strong {
+  color: #111827;
+
+  font-size: 21px;
+
+  font-weight: 800;
+}
+
+.calorie-circle span {
+  color: #94a3b8;
+
+  font-size: 9px;
+}
+
+.calorie-info strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #111827;
+
+  font-size: 14px;
+}
+
+.calorie-info span {
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+.macro-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 11px;
+}
+
+.macro-row {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+}
+
+.macro-label {
+  width: 90px;
+
+  color: #64748b;
+
+  font-size: 10px;
+
+  font-weight: 600;
+}
+
+.macro-progress {
+  flex: 1;
+
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #edf1ee;
+}
+
+.macro-progress span {
+  display: block;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #16a34a;
+}
+
+.macro-percent {
+  width: 30px;
+
+  color: #111827;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  text-align: right;
+}
+
+
+/* =========================================================
+   WORKOUT
+   ========================================================= */
+
+.workout-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 9px;
+
+  margin-bottom: 18px;
+}
+
+.workout-stat {
+  padding: 14px;
+
+  border-radius: 12px;
+
+  background: #f8faf9;
+
+  text-align: center;
+}
+
+.workout-stat strong {
+  display: block;
+
+  color: #111827;
+
+  font-size: 20px;
+
+  font-weight: 800;
+}
+
+.workout-stat span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #94a3b8;
+
+  font-size: 9px;
+
+  text-transform: uppercase;
+
+  font-weight: 700;
+}
+
+.workout-button {
+  width: 100%;
+
+  height: 42px;
+
+  border: 0;
+
+  border-radius: 10px;
+
+  background: #16a34a;
+
+  color: #ffffff;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.workout-button:hover {
+  background: #15803d;
+}
+
+
+/* =========================================================
+   AI FITNESS TOOLS
+   ========================================================= */
+
+.ai-tools-section {
+  margin-top: 18px;
+}
+
+.ai-tools-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 15px;
+}
+
+.ai-tool-card {
+  display: flex;
+
+  flex-direction: column;
+
+  min-height: 190px;
+
+  padding: 20px;
+
+  border: 1px solid #e6ebe7;
+
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 5px 20px rgba(15, 23, 42, 0.03);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ai-tool-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #bbf7d0;
+
+  box-shadow:
+    0 15px 35px rgba(15, 23, 42, 0.07);
+}
+
+.ai-tool-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 15px;
+
+  border-radius: 11px;
+
+  background: #f0fdf4;
+
+  color: #16a34a;
+
+  font-size: 18px;
+}
+
+.ai-tool-card h3 {
+  margin: 0 0 7px;
+
+  color: #111827;
+
+  font-size: 14px;
+
+  font-weight: 800;
+}
+
+.ai-tool-card p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+}
+
+.ai-tool-link {
+  margin-top: auto;
+
+  padding-top: 15px;
+
+  color: #16a34a;
+
+  font-size: 10px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   EMPTY / LOADING
+   ========================================================= */
+
+.dashboard-loading {
+  min-height: 300px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+.dashboard-empty {
+  padding: 40px 20px;
+
+  border: 1px dashed #cbd5d1;
+
+  border-radius: 15px;
+
+  background: #ffffff;
+
+  text-align: center;
+}
+
+.dashboard-empty h2 {
+  margin: 0 0 7px;
+
+  color: #111827;
+
+  font-size: 18px;
+}
+
+.dashboard-empty p {
+  margin: 0 0 18px;
+
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+.dashboard-empty a {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 10px 16px;
+
+  border-radius: 9px;
+
+  background: #16a34a;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1150px) {
+
+  .dashboard-main {
+    padding: 28px 25px;
+  }
+
+  .dashboard-metrics {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .ai-tools-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+  .dashboard-sidebar {
+    position: fixed;
+
+    width: 100%;
+    height: auto;
+
+    bottom: 0;
+    top: auto;
+
+    border-right: 0;
+
+    border-top: 1px solid #e5e9e6;
+  }
+
+  .dashboard-logo,
+  .dashboard-user,
+  .dashboard-sidebar-bottom {
+    display: none;
+  }
+
+  .dashboard-nav {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-around;
+
+    padding: 8px;
+
+    overflow-x: auto;
+  }
+
+  .dashboard-nav a {
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 65px;
+
+    padding: 7px 5px;
+
+    margin: 0;
+
+    font-size: 9px;
+
+    text-align: center;
+  }
+
+  .dashboard-main {
+    width: 100%;
+
+    margin-left: 0;
+
+    padding: 22px 15px 90px;
+  }
+
+  .dashboard-topbar {
+    align-items: flex-start;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 24px;
+  }
+
+  .dashboard-heading p {
+    font-size: 11px;
+  }
+
+  .ai-coach-button {
+    padding: 9px 11px;
+
+    font-size: 10px;
+  }
+
+  .dashboard-metrics {
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    gap: 10px;
+  }
+
+  .metric-card {
+    padding: 15px;
+  }
+
+  .metric-value {
+    font-size: 22px;
+  }
+
+  .fitness-metrics-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+  .dashboard-topbar {
+    flex-direction: column;
+  }
+
+  .ai-coach-button {
+    width: 100%;
+  }
+
+  .dashboard-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .habit-list {
+    grid-template-columns: 1fr;
+  }
+
+  .fitness-metrics-grid {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .ai-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-tool-card {
+    min-height: 160px;
+  }
+
+  .calorie-target {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .workout-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card {
+    padding: 17px;
+  }
+}
+
+```css
+/* =========================================================
+   DASHBOARD GLOBAL
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background: #f5f7f8;
+  color: #17221d;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   MAIN DASHBOARD LAYOUT
+========================================================= */
+
+.user-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 270px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e3e8e5;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.user-main {
+  min-height: 100vh;
+  margin-left: 270px;
+  padding: 40px;
+  background: #f5f7f8;
+}
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.fitness-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #17221d;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   SIDEBAR HEADER
+========================================================= */
+
+.user-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 22px;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.user-sidebar-header h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #17221d;
+}
+
+.user-sidebar-header span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: #8a958f;
+}
+
+/* =========================================================
+   SIDEBAR PROFILE
+========================================================= */
+
+.user-sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 22px;
+  background: #f8faf9;
+  border-bottom: 1px solid #edf0ee;
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #dce8e1;
+  color: #315340;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.user-profile-info {
+  min-width: 0;
+}
+
+.user-profile-info strong {
+  display: block;
+  font-size: 13px;
+  color: #17221d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-profile-info span {
+  display: block;
+  margin-top: 4px;
+  color: #8b958f;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   SIDEBAR NAVIGATION
+========================================================= */
+
+.user-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 20px 14px;
+  overflow-y: auto;
+}
+
+.user-nav a,
+.nav-button {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #69746e;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.user-nav a span,
+.nav-button span {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.user-nav a:hover,
+.nav-button:hover {
+  background: #f0f5f2;
+  color: #17221d;
+}
+
+.user-nav a.active {
+  background: #17221d;
+  color: #ffffff;
+}
+
+.nav-button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   SIDEBAR BOTTOM
+========================================================= */
+
+.user-sidebar-bottom {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid #edf0ee;
+}
+
+.sidebar-bottom-link {
+  display: block;
+  padding: 11px 12px;
+  color: #68736d;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9px;
+}
+
+.sidebar-bottom-link:hover {
+  background: #f3f6f4;
+  color: #17221d;
+}
+
+.user-logout-button {
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px 12px;
+  border: 1px solid #eadfdf;
+  border-radius: 9px;
+  background: #fff;
+  color: #a04b4b;
+  font-weight: 600;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.user-logout-button:hover {
+  background: #fff5f5;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.user-header {
+  max-width: 1400px;
+  margin: 0 auto 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+}
+
+.dashboard-eyebrow {
+  margin: 0 0 8px;
+  color: #718078;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.user-header h1 {
+  margin: 0;
+  color: #17221d;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.user-header p:last-child {
+  margin: 10px 0 0;
+  color: #7b8680;
+  font-size: 14px;
+}
+
+/* =========================================================
+   AI COACH BUTTON
+========================================================= */
+
+.ai-coach-button {
+  border: none;
+  background: #17221d;
+  color: white;
+  text-decoration: none;
+  padding: 13px 19px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.ai-coach-button:hover {
+  background: #2c3b33;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   FITNESS STATS
+========================================================= */
+
+.fitness-stats {
+  max-width: 1400px;
+  margin: 0 auto 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.fitness-stat-card {
+  min-height: 125px;
+  background: #ffffff;
+  border: 1px solid #e5eae7;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 15px rgba(30, 45, 36, 0.03);
+}
+
+.fitness-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eef4f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.fitness-stat-card span {
+  display: block;
+  color: #87918b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fitness-stat-card strong {
+  display: block;
+  margin-top: 5px;
+  color: #17221d;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.fitness-stat-card small {
+  display: block;
+  margin-top: 6px;
+  color: #8a948e;
+  font-size: 11px;
+}
+
+/* =========================================================
+   DASHBOARD GRID
+========================================================= */
+
+.dashboard-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* =========================================================
+   DASHBOARD CARD
+========================================================= */
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e5eae7;
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: 0 4px 15px rgba(30, 45, 36, 0.03);
+}
+
+.dashboard-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.dashboard-card-header h2 {
+  margin: 0;
+  color: #17221d;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+
+.dashboard-card-header p {
+  margin: 5px 0 0;
+  color: #8a948e;
+  font-size: 11px;
+}
+
+.dashboard-card-header a {
+  color: #315340;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dashboard-card-header a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   HABITS
+========================================================= */
+
+.habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.habit-item {
+  width: 100%;
+  border: 1px solid #e8ecea;
+  background: #fafbfa;
+  border-radius: 11px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.habit-item:hover {
+  border-color: #cbd7d0;
+  transform: translateY(-1px);
+}
+
+.habit-item.completed {
+  background: #eef6f0;
+  border-color: #d5e4d9;
+}
+
+.habit-check {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #c9d2cd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.habit-item.completed .habit-check {
+  background: #315340;
+  border-color: #315340;
+}
+
+.habit-item strong {
+  display: block;
+  color: #253129;
+  font-size: 13px;
+}
+
+.habit-item small {
+  display: block;
+  margin-top: 3px;
+  color: #8b958f;
+  font-size: 11px;
+}
+
+/* =========================================================
+   METRICS
+========================================================= */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.metrics-grid > div {
+  padding: 15px 10px;
+  border-radius: 11px;
+  background: #f7f9f8;
+  text-align: center;
+}
+
+.metrics-grid span {
+  display: block;
+  color: #89938d;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metrics-grid strong {
+  display: block;
+  margin-top: 8px;
+  color: #17221d;
+  font-size: 19px;
+}
+
+.metrics-grid small {
+  display: block;
+  margin-top: 3px;
+  color: #8b958f;
+  font-size: 10px;
+}
+
+/* =========================================================
+   NUTRITION
+========================================================= */
+
+.nutrition-total {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+
+.nutrition-total strong {
+  color: #17221d;
+  font-size: 37px;
+  letter-spacing: -1px;
+}
+
+.nutrition-total span {
+  color: #87918b;
+  font-size: 12px;
+}
+
+.macro-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.macro-progress > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+}
+
+.macro-progress span {
+  color: #69746e;
+  font-size: 11px;
+}
+
+.macro-progress strong {
+  color: #17221d;
+  font-size: 11px;
+}
+
+.macro-progress > div > div {
+  grid-column: 1 / -1;
+  height: 7px;
+  overflow: hidden;
+  background: #edf0ee;
+  border-radius: 20px;
+}
+
+.macro-progress i {
+  display: block;
+  height: 100%;
+  background: #315340;
+  border-radius: inherit;
+}
+
+/* =========================================================
+   WORKOUT
+========================================================= */
+
+.workout-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.workout-info > div {
+  text-align: center;
+  padding: 17px 8px;
+  background: #f7f9f8;
+  border-radius: 11px;
+}
+
+.workout-info strong {
+  display: block;
+  color: #17221d;
+  font-size: 22px;
+}
+
+.workout-info span {
+  display: block;
+  margin-top: 5px;
+  color: #89938d;
+  font-size: 10px;
+}
+
+.workout-start-button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: #17221d;
+  color: #ffffff;
+  padding: 13px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.workout-start-button:hover {
+  background: #315340;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   AI FITNESS TOOLS
+========================================================= */
+
+.dashboard-section {
+  max-width: 1400px;
+  margin: 45px auto 0;
+}
+
+.section-title {
+  margin-bottom: 18px;
+}
+
+.section-title h2 {
+  margin: 0;
+  color: #17221d;
+  font-size: 22px;
+}
+
+.section-title p {
+  margin: 6px 0 0;
+  color: #818c85;
+  font-size: 12px;
+}
+
+.ai-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.ai-feature-card {
+  min-height: 220px;
+  padding: 21px;
+  border: 1px solid #e3e9e5;
+  border-radius: 15px;
+  background: #ffffff;
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+button.ai-feature-card {
+  font: inherit;
+}
+
+.ai-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #cbd8d0;
+  box-shadow: 0 12px 30px rgba(30, 45, 36, 0.07);
+}
+
+.ai-feature-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #eef4f0;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+.ai-feature-card h3 {
+  margin: 0;
+  color: #17221d;
+  font-size: 15px;
+}
+
+.ai-feature-card p {
+  margin: 8px 0 18px;
+  color: #7f8983;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ai-feature-card span {
+  margin-top: auto;
+  color: #315340;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   FITNESS SETUP PAGE
+========================================================= */
+
+.fitness-setup-header {
+  max-width: 850px;
+  margin: 0 auto 25px;
+  text-align: center;
+}
+
+.fitness-setup-header .fitness-logo {
+  margin: 0 auto 20px;
+}
+
+.fitness-setup-header h1 {
+  margin: 8px 0;
+  color: #17221d;
+  font-size: 36px;
+  letter-spacing: -1px;
+}
+
+.fitness-setup-header > p:last-child {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #7d8882;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fitness-setup-form {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e3e9e5;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(30, 45, 36, 0.04);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  color: #35423a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #dce3df;
+  border-radius: 9px;
+  background: #fbfcfb;
+  color: #26332b;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #557662;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(49, 83, 64, 0.08);
+}
+
+/* =========================================================
+   CALCULATION PREVIEW
+========================================================= */
+
+.calculation-preview {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.calculation-preview > div {
+  padding: 16px 10px;
+  background: #f5f8f6;
+  border: 1px solid #e3eae5;
+  border-radius: 11px;
+  text-align: center;
+}
+
+.calculation-preview span {
+  display: block;
+  color: #7e8983;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.calculation-preview strong {
+  display: block;
+  margin: 8px 0 3px;
+  color: #17221d;
+  font-size: 20px;
+}
+
+.calculation-preview small {
+  color: #89938d;
+  font-size: 9px;
+}
+
+/* =========================================================
+   PRIMARY BUTTON
+========================================================= */
+
+.btn-primary,
+.fitness-submit {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: #17221d;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.btn-primary:hover,
+.fitness-submit:hover {
+  background: #315340;
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled,
+.fitness-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================================
+   MESSAGES
+========================================================= */
+
+.error-message,
+.success-message {
+  max-width: 900px;
+  margin: 0 auto 18px;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.error-message {
+  background: #fff2f2;
+  border: 1px solid #f1d4d4;
+  color: #9b4747;
+}
+
+.success-message {
+  background: #eef8f0;
+  border: 1px solid #d6e9d9;
+  color: #3c7049;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading-dashboard {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7f8;
+}
+
+.loading-dashboard > div {
+  text-align: center;
+}
+
+.loading-dashboard h2 {
+  color: #17221d;
+  font-size: 22px;
+}
+
+.loading-dashboard p {
+  color: #818b85;
+  font-size: 13px;
+}
+
+/* =========================================================
+   RESPONSIVE - LARGE TABLET
+========================================================= */
+
+@media (max-width: 1200px) {
+  .user-sidebar {
+    width: 235px;
+  }
+
+  .user-main {
+    margin-left: 235px;
+    padding: 30px;
+  }
+
+  .fitness-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ai-feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .user-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #e3e8e5;
+  }
+
+  .user-sidebar-header {
+    padding: 16px 20px;
+  }
+
+  .user-sidebar-profile {
+    padding: 14px 20px;
+  }
+
+  .user-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px;
+  }
+
+  .user-nav a,
+  .nav-button {
+    width: auto;
+    min-width: max-content;
+    padding: 10px 13px;
+  }
+
+  .user-sidebar-bottom {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .sidebar-bottom-link,
+  .user-logout-button {
+    margin: 0;
+  }
+
+  .user-main {
+    margin-left: 0;
+    padding: 25px 20px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calculation-preview {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .user-main {
+    padding: 20px 14px;
+  }
+
+  .user-header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 24px;
+  }
+
+  .user-header h1 {
+    font-size: 29px;
+  }
+
+  .ai-coach-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .fitness-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .fitness-stat-card {
+    min-height: 105px;
+  }
+
+  .dashboard-card {
+    padding: 18px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workout-info {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calculation-preview {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fitness-setup-header h1 {
+    font-size: 28px;
+  }
+
+  .fitness-setup-form {
+    padding: 18px;
+  }
+
+  .user-sidebar-header h2 {
+    font-size: 17px;
+  }
+
+  .user-sidebar-profile {
+    display: none;
+  }
+
+  .user-sidebar-bottom {
+    display: none;
+  }
+
+  .user-nav {
+    padding: 8px;
+  }
+
+  .user-nav a,
+  .nav-button {
+    font-size: 11px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .calculation-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .user-header h1 {
+    font-size: 25px;
+  }
+
+  .dashboard-card-header h2 {
+    font-size: 15px;
+  }
+}
+```css
+/* =========================================
+   BODY ANALYSIS PAGE
+========================================= */
+
+.body-analysis-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f5f7fb;
+  color: #172033;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.body-analysis-header {
+  max-width: 1200px;
+  margin: 0 auto 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.body-analysis-header h1 {
+  margin: 6px 0 8px;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.body-analysis-header p {
+  margin: 0;
+  color: #697386;
+  font-size: 15px;
+}
+
+.dashboard-eyebrow {
+  margin: 0;
+  font-size: 12px !important;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   HEADER BUTTON
+========================================= */
+
+.body-analysis-header button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+
+  background: #111827;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.body-analysis-header button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* =========================================
+   MAIN CARDS
+========================================= */
+
+.analysis-card {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+
+  padding: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #e7eaf0;
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 30px rgba(20, 30, 50, 0.06);
+
+  box-sizing: border-box;
+}
+
+.analysis-card h2 {
+  margin: 0 0 18px;
+
+  font-size: 21px;
+  font-weight: 800;
+
+  color: #172033;
+}
+
+.analysis-card p {
+  margin: 0;
+
+  color: #667085;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* =========================================
+   OBSERVATIONS
+========================================= */
+
+.analysis-list {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+
+  display: grid;
+  gap: 12px;
+}
+
+.analysis-list li {
+  position: relative;
+
+  padding: 14px 16px 14px 42px;
+
+  background: #f8f9fc;
+
+  border-radius: 12px;
+
+  color: #475467;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.analysis-list li::before {
+  content: "✓";
+
+  position: absolute;
+  left: 16px;
+  top: 14px;
+
+  font-weight: 800;
+}
+
+/* =========================================
+   POSTURE GRID
+========================================= */
+
+.posture-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.posture-card {
+  padding: 20px;
+
+  background: #f8f9fc;
+
+  border: 1px solid #e8ebf1;
+  border-radius: 14px;
+
+  min-height: 150px;
+}
+
+.posture-card h3 {
+  margin: 0 0 14px;
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.posture-card ul {
+  margin: 0;
+  padding-left: 18px;
+
+  color: #667085;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.posture-card p {
+  font-size: 13px;
+  color: #98a2b3;
+}
+
+/* =========================================
+   TRAINING FOCUS
+========================================= */
+
+.training-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.training-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 18px;
+
+  border: 1px solid #e6e9ef;
+  border-radius: 14px;
+
+  background: #fafbfc;
+}
+
+.training-item span {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #111827;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.training-item strong {
+  font-size: 14px;
+  color: #344054;
+}
+
+/* =========================================
+   WEEKLY SCHEDULE
+========================================= */
+
+.schedule-list {
+  display: grid;
+  gap: 10px;
+}
+
+.schedule-item {
+  display: grid;
+
+  grid-template-columns: 150px 1fr;
+
+  align-items: center;
+
+  min-height: 58px;
+
+  border: 1px solid #e7eaf0;
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.schedule-day {
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 18px;
+
+  background: #f5f6f9;
+
+  font-size: 14px;
+  font-weight: 800;
+  color: #344054;
+}
+
+.schedule-workout {
+  padding: 16px 18px;
+
+  font-size: 14px;
+  color: #667085;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.body-analysis-loading {
+  min-height: 70vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.body-analysis-loading h2 {
+  margin: 20px 0 8px;
+
+  font-size: 24px;
+}
+
+.body-analysis-loading p {
+  margin: 0;
+
+  color: #667085;
+}
+
+/* =========================================
+   FITNESS LOGO
+========================================= */
+
+.fitness-logo {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+
+  background: #111827;
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 900;
+
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.body-analysis-error {
+  max-width: 600px;
+
+  margin: 100px auto;
+
+  padding: 32px;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e7eaf0;
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 30px rgba(20, 30, 50, 0.06);
+}
+
+.body-analysis-error h2 {
+  margin: 0 0 10px;
+
+  font-size: 24px;
+}
+
+.body-analysis-error p {
+  margin: 0 0 22px;
+
+  color: #667085;
+  line-height: 1.6;
+}
+
+.body-analysis-error button {
+  border: none;
+  border-radius: 10px;
+
+  padding: 12px 20px;
+
+  background: #111827;
+  color: white;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.body-analysis-empty {
+  max-width: 650px;
+
+  margin: 100px auto;
+
+  padding: 45px 35px;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e7eaf0;
+  border-radius: 20px;
+
+  box-shadow:
+    0 8px 30px rgba(20, 30, 50, 0.06);
+}
+
+.body-analysis-empty .fitness-logo {
+  margin: 0 auto 20px;
+}
+
+.body-analysis-empty h1 {
+  margin: 0 0 12px;
+
+  font-size: 28px;
+}
+
+.body-analysis-empty p {
+  margin: 0 auto 25px;
+
+  max-width: 500px;
+
+  color: #667085;
+  line-height: 1.7;
+}
+
+.body-analysis-empty button {
+  border: none;
+  border-radius: 12px;
+
+  padding: 13px 22px;
+
+  background: #111827;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.body-analysis-empty button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .body-analysis-page {
+    padding: 28px 20px;
+  }
+
+  .body-analysis-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .posture-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .training-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .body-analysis-page {
+    padding: 20px 14px;
+  }
+
+  .body-analysis-header {
+    margin-bottom: 22px;
+  }
+
+  .body-analysis-header h1 {
+    font-size: 28px;
+  }
+
+  .body-analysis-header button {
+    width: 100%;
+  }
+
+  .analysis-card {
+    padding: 20px 16px;
+
+    border-radius: 15px;
+  }
+
+  .analysis-card h2 {
+    font-size: 18px;
+  }
+
+  .posture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .training-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-item {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-day {
+    min-height: 44px;
+    padding: 12px 16px;
+  }
+
+  .schedule-workout {
+    padding: 14px 16px;
+  }
+
+  .body-analysis-empty,
+  .body-analysis-error {
+    margin: 50px auto;
+    padding: 30px 20px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible {
+  outline: 3px solid rgba(17, 24, 39, 0.25);
+  outline-offset: 3px;
+}
